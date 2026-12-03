@@ -2,8 +2,6 @@
 
 This guide explains the main files used by the Raspberry Pi AI Camera project.
 
-**Note:** The repository currently contains the README only. The files below are referenced in the project setup notes, but the original application source archive has not been added yet.
-
 ## Main application files
 
 - `app.py` - Runs the Flask website and handles the camera stream, snapshots, and dashboard requests.
