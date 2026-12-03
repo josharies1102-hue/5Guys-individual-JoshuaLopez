@@ -90,7 +90,7 @@ These tests check parts of the camera, model, and dashboard workflow. They do no
 
 ## Team responsibilities
 
-- **AI model:** Set up and test the model used to identify objects and suggest waste categories.
-- **Website:** Create the dashboard, camera controls, snapshot gallery, and results display.
-- **Hardware and backend:** Connect the camera and speaker to the Raspberry Pi and make the different parts work together.
+- **AI model: Alex/Ameah** Set up and test the model used to identify objects and suggest waste categories.
+- **Website: Josh/Jeridin** Create the dashboard, camera controls, snapshot gallery, and results display.
+- **Hardware and backend: Nate/Brandon** Connect the camera and speaker to the Raspberry Pi and make the different parts work together.
 
