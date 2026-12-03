@@ -28,26 +28,26 @@ The pretrained vision model was a team component. I did not create or train the 
 
 ## Technology and attribution
 
-| Component | Technology | Role |
+| Component | Technology | What it does |
 |---|---|---|
-| Device | Raspberry Pi 5 | Hosts camera capture, the dashboard, and local services. |
-| Remote network | Tailscale | Connects authorized devices to the Pi. |
-| Capture | FFmpeg / Linux V4L2 | Reads compressed webcam frames. |
-| Backend | Python / Flask | Serves the page, stream, snapshots, and job endpoints. |
-| Frontend | HTML / CSS / JavaScript | Provides the player, controls, status, and results. |
-| Team model | LiquidAI LFM2.5-VL-450M, GGUF | Interprets requested snapshots. |
-| Model runtime | llama.cpp | Runs the local inference service. |
-| Speech | Piper or eSpeak NG; ALSA aplay | Synthesizes and plays typed text or requested feedback. |
+| Raspberry Pi 5 | Main device | Runs the camera, website, and local services. |
+| Tailscale | Remote connection | Lets authorized devices connect to the Pi. |
+| FFmpeg / V4L2 | Camera capture | Reads video from the USB camera. |
+| Python / Flask | Backend | Runs the website and connects its features. |
+| HTML / CSS / JavaScript | Frontend | Builds the dashboard and its controls. |
+| LiquidAI vision model | AI model | Analyzes snapshots and suggests a waste category. |
+| llama.cpp | Model runtime | Runs the AI model locally. |
+| Piper / eSpeak NG | Text-to-speech | Reads text aloud through the speaker. |
 
-Development included AI-assisted code generation and troubleshooting. Hardware observations and on-device testing are distinguished from automated tests. Third-party software and downloaded models retain their own licenses; model weights, voices, credentials, and private device addresses are not included here.
+The project uses third-party software and a pretrained AI model. Their original licenses and credits still apply.
 
-## Run it on a Raspberry Pi
+## Running the project
 
-The setup notes describe a 64-bit Raspberry Pi OS installation and a USB camera that supports MJPEG at 1920 × 1080, 30 FPS.
+The project is designed to run on a Raspberry Pi with a compatible USB camera.
 
-For the complete application, the setup process uses two terminal sessions:
+The AI service and website run in separate terminals:
 
-**Terminal 1 — prepare and start the AI service**
+**Terminal 1 — Start the AI service**
 
 ```bash
 cd ~/pi-camera-studio
@@ -55,65 +55,58 @@ bash setup-trash-ai.sh
 bash start-trash-ai.sh
 ```
 
-Leave the AI service running.
-
-**Terminal 2 — start the camera dashboard**
+**Terminal 2 — Start the website**
 
 ```bash
 cd ~/pi-camera-studio
 python3 app.py
 ```
 
-Open the dashboard from an authorized device using the Pi's reachable address and port 8080:
+Then open the dashboard in a browser using the Raspberry Pi's address and port 8080:
 
 ```text
 http://YOUR_PI_IP:8080
 ```
 
-The setup transcript also documents optional Piper voice configuration and installation steps. See [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) for the expanded architecture and setup notes.
-
-> **Repository contents:** This repository currently contains project documentation, not the complete runnable application. The original `pi-camera-studio.zip` source archive was not included in the materials available for this update. The commands above describe the documented application setup; they will not run from this repository until the application files and setup scripts are added.
+> **Note:** The repository currently contains documentation, not the complete application. The original `pi-camera-studio.zip` source files still need to be added before these commands can be run from this repository.
 
 ## Project status and limitations
 
-This is a student integration project, not a validated waste-sorting product.
+This was a student project that brought together a camera, website, AI model, and speaker.
 
-- The vision model analyzes requested snapshots; it does not draw tracking boxes or classify all video frames continuously.
-- Sorting suggestions may be incorrect and should be checked against local recycling rules.
-- An optional `SWAP_TRASH_LABELS=1` setting was documented as a reversible workaround for inverted labels. It changes the output mapping; it does not retrain the model or improve recognition accuracy.
-- The dashboard does not have an application login. Access to the Pi's network interfaces and Tailscale devices must be controlled carefully.
-- The setup notes record that some tests used simulated frames, mocked model responses, or simulated audio. Actual camera performance, model accuracy, and speaker playback still require testing on the target hardware.
+- The AI analyzes a snapshot when a user requests it. It does not continuously analyze the live video.
+- The AI's waste-sorting suggestions may not always be correct.
+- Some tests used simulated camera frames, model responses, or audio. The complete system still needs to be tested on the Raspberry Pi.
+- The dashboard does not have its own login, so access should be limited to authorized devices.
 
-## Verification
+## Testing
 
-The setup notes describe these checks for the complete application:
+The project includes automated tests for parts of the application. The documented commands are:
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
 ```
 
-Tests use simulated frames and model/audio boundaries. They check viewer admission and release, malformed frame handling, image/result pairing, model response validation, and label-mapping behavior. They do not establish real-device frame rate, Tailscale throughput, model accuracy, or speaker volume.
+These tests check parts of the camera, model, and dashboard workflow. They do not prove the camera's real-world performance or the AI's accuracy.
 
 ## Team responsibilities
 
-| Area | Responsibility |
-|---|---|
-| AI model | Set up and test the pretrained vision model and its waste-sorting instructions. |
-| Website and user interface | Build the dashboard, camera player, controls, snapshot/gallery interface, analysis panel, and speech text box. |
-| Hardware and backend integration | Connect the camera and speaker, distribute the video stream, and connect the dashboard to the model and audio services. |
+- **AI model:** Set up and test the model used to identify objects and suggest waste categories.
+- **Website:** Create the dashboard, camera controls, snapshot gallery, and results display.
+- **Hardware and backend:** Connect the camera and speaker to the Raspberry Pi and make the different parts work together.
 
 ## Work log
 
 - **Work day 1:** Formed the 5 Guys group and set up Tailscale for remote work on the Raspberry Pi.
-- **Work day 2:** Held the first meeting; worked on the website, explored text-to-speech and camera filters, uploaded the model to the Pi, and tested the Pi's limits.
-- **Work day 3:** Worked on website and code quality-of-life features.
-- **Work day 4:** Finished quality-of-life features and addressed final model bugs before the demo.
+- **Work day 2:** Worked on the website, tested text-to-speech and camera filters, added the model to the Pi, and explored the Pi's limits.
+- **Work day 3:** Added improvements to the website and code.
+- **Work day 4:** Finished the website improvements and worked on final model bugs before the demo.
 
 ## Related project experience
 
-My earlier **IndividualPR — Emotion Music** project also connected webcam classification to a physical output, using Teachable Machine, Python, and serial messages to an Arduino buzzer. It provided related experience with an input → processing → output workflow.
+My earlier **IndividualPR — Emotion Music** project also used a webcam and a model to trigger an output through an Arduino buzzer. This gave me experience connecting an input, processing, and output.
 
 ---
 
-For the longer project description and architecture notes, see [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+For more technical details, see [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
