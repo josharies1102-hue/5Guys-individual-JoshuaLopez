@@ -20,9 +20,3 @@ This guide explains the main files used by the Raspberry Pi AI Camera project.
 - `start-trash-ai.sh` - Starts the local AI service used for snapshot analysis.
 - `enable-piper.sh` - Sets up or enables Piper text-to-speech for speaker output.
 
-## Repository documentation
-
-- `README.md` - Gives an overview of the project, describes my contributions, and explains the basic setup process.
-- `FILE_GUIDE.md` - Explains what the main project files are used for.
-
-The exact contents and folder structure should be confirmed when the original application source files are added to this repository.
