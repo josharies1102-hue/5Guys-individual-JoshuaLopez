@@ -25,7 +25,7 @@ My main contributions were setting up remote access, configuring the USB camera,
 |---|---|---|
 | Remote access | Set up Tailscale between the Raspberry Pi and authorized viewing devices. | Remote access to the Pi and its dashboard. |
 | Camera setup | Checked the USB webcam's supported V4L2 modes and configured MJPEG capture. | A shared camera stream targeting 1920 × 1080 at 30 FPS. |
-| Website | Built the Flask dashboard using HTML, CSS, and JavaScript. | Live video, fullscreen, pause/resume, snapshots, status information, and a mobile-friendly layout. |
+| Website design and development | Designed and built the dashboard layout and user interface with HTML, CSS, and JavaScript, organizing the live camera view, controls, status details, snapshot gallery, and analysis results into one page. | A clear, easy-to-use interface with live video, fullscreen and pause/resume controls, snapshot access, visible system status, and a layout that also works on mobile screens. |
 | Integration | Connected dashboard actions to camera snapshots, the local model service, and the speaker queue. | An Analyze action with paired image/results, plus typed or spoken feedback. |
 
 The pretrained vision model was a team component. I did not create or train the model, so I do not claim authorship of its model weights.
