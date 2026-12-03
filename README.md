@@ -88,7 +88,7 @@ python3 -m unittest discover -s tests -v
 
 These tests check parts of the camera, model, and dashboard workflow. They do not prove the camera's real-world performance or the AI's accuracy.
 
-## Team responsibilities
+## Team
 
 - **AI model: Alex/Ameah** Set up and test the model used to identify objects and suggest waste categories.
 - **Website: Josh/Jeridin** Create the dashboard, camera controls, snapshot gallery, and results display.
