@@ -7,26 +7,22 @@ This repository documents the team project, the system architecture, my contribu
 ## What the project does
 
 - Streams the USB camera feed to a browser dashboard.
-- Targets 1920 × 1080 at 30 FPS when the camera supports the selected capture mode.
-- Supports multiple viewers, with a documented target of up to six simultaneous connections.
+- Supports multiple viewers, with up to six simultaneous connections.
 - Provides fullscreen, pause/resume, reconnect, and data-saver controls.
 - Captures snapshots and provides a gallery for viewing or downloading them.
 - Displays camera and system status, including capture FPS, viewer count, and Raspberry Pi temperature.
-- Lets a user request an image analysis of a snapshot and view the predicted object, waste category, and explanation.
-- Sends typed text to a connected speaker using text-to-speech.
-
-**Important:** The camera stream and AI analysis are separate features. The model analyzes a snapshot when the user requests it; it does not continuously track or classify every video frame.
+- Lets a user request an image analysis of a snapshot and view the predicted object, waste category, and brief explanation.
+- Can send typed text to a connected speaker using text-to-speech.
+- The camera stream and AI analysis are separate features.
 
 ## My part of the project
 
 My main contributions were setting up remote access, configuring the USB camera, and building the website that made the system usable. I also connected the dashboard to the camera, model service, and speaker features so the parts could work together.
 
-| Area | What I worked on | What it enabled |
-|---|---|---|
-| Remote access | Set up Tailscale between the Raspberry Pi and authorized viewing devices. | Remote access to the Pi and its dashboard. |
-| Camera setup | Checked the USB webcam's supported V4L2 modes and configured MJPEG capture. | A shared camera stream targeting 1920 × 1080 at 30 FPS. |
-| Website design and development | Designed and built the dashboard layout and user interface with HTML, CSS, and JavaScript, organizing the live camera view, controls, status details, snapshot gallery, and analysis results into one page. | A clear, easy-to-use interface with live video, fullscreen and pause/resume controls, snapshot access, visible system status, and a layout that also works on mobile screens. |
-| Integration | Connected dashboard actions to camera snapshots, the local model service, and the speaker queue. | An Analyze action with paired image/results, plus typed or spoken feedback. |
+What I worked on 
+-Remote access to the Pi and its dashboard.
+-Designed and built (alongside Jeridin) the dashboard layout and user interface with HTML, CSS, and JavaScript, organizing the live camera view, controls, status details (such as viewer count and Pi temperature), snapshot gallery, and analysis results into one page. 
+-Connected dashboard actions to camera snapshots, the local model service, and the speaker queue.
 
 The pretrained vision model was a team component. I did not create or train the model, so I do not claim authorship of its model weights.
 
