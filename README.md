@@ -26,16 +26,14 @@ What I worked on
 
 ## Technology and attribution
 
-| Component | 
-|---|---|---|
-| Raspberry Pi 5 | Main device | Runs the camera, website, and local services. |
-| Tailscale | Remote connection | Lets authorized devices connect to the Pi. |
-| FFmpeg / V4L2 | Camera capture | Reads video from the USB camera. |
-| Python / Flask | Backend | Runs the website and connects its features. |
-| HTML / CSS / JavaScript | Frontend | Builds the dashboard and its controls. |
-| LiquidAI vision model | AI model | Analyzes snapshots and suggests a waste category. |
-| llama.cpp | Model runtime | Runs the AI model locally. |
-| Piper / eSpeak NG | Text-to-speech | Reads text aloud through the speaker. |
+- Raspberry Pi 5 - Main device that runs the camera, website, and local services.
+- Tailscale - Lets authorized devices connect to the Raspberry Pi remotely.
+- FFmpeg / V4L2 - Captures video from the USB camera.
+- Python / Flask - Runs the website and connects its features.
+- HTML / CSS / JavaScript - Builds the dashboard and its controls.
+- LiquidAI vision model - Analyzes snapshots and suggests a waste category.
+- llama.cpp - Runs the AI model locally.
+- Piper / eSpeak NG - Converts text to speech and plays it through the speaker.
 
 ## Running the project
 
