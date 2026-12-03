@@ -2,7 +2,7 @@
 
 A Raspberry Pi 5 camera dashboard that brings together a USB camera, a browser-based live stream, snapshot-based waste analysis, and speaker output.
 
-This repository documents the team project, the system architecture, my contributions, and the setup and testing process.
+This repository documents the team project, system architecture, my personal contributions, and the setup and testing process.
 
 ## What the project does
 
@@ -13,11 +13,10 @@ This repository documents the team project, the system architecture, my contribu
 - Displays camera and system status, including capture FPS, viewer count, and Raspberry Pi temperature.
 - Lets a user request an image analysis of a snapshot and view the predicted object, waste category, and brief explanation.
 - Can send typed text to a connected speaker using text-to-speech.
-- The camera stream and AI analysis are separate features.
 
 ## My part of the project
 
-My main contributions were setting up remote access, configuring the USB camera, and building the website that made the system usable. I also connected the dashboard to the camera, model service, and speaker features so the parts could work together.
+My main contributions were setting up remote access, configuring the USB camera, and building the website that made the system usable. I also helped to connect the dashboard to the camera, model service, and speaker features so the parts could work together.
 
 What I worked on 
 -Remote access to the Pi and its dashboard.
@@ -28,7 +27,7 @@ The pretrained vision model was a team component. I did not create or train the 
 
 ## Technology and attribution
 
-| Component | Technology | What it does |
+| Component | |
 |---|---|---|
 | Raspberry Pi 5 | Main device | Runs the camera, website, and local services. |
 | Tailscale | Remote connection | Lets authorized devices connect to the Pi. |
@@ -96,17 +95,3 @@ These tests check parts of the camera, model, and dashboard workflow. They do no
 - **Website:** Create the dashboard, camera controls, snapshot gallery, and results display.
 - **Hardware and backend:** Connect the camera and speaker to the Raspberry Pi and make the different parts work together.
 
-## Work log
-
-- **Work day 1:** Formed the 5 Guys group and set up Tailscale for remote work on the Raspberry Pi.
-- **Work day 2:** Worked on the website, tested text-to-speech and camera filters, added the model to the Pi, and explored the Pi's limits.
-- **Work day 3:** Added improvements to the website and code.
-- **Work day 4:** Finished the website improvements and worked on final model bugs before the demo.
-
-## Related project experience
-
-My earlier **IndividualPR — Emotion Music** project also used a webcam and a model to trigger an output through an Arduino buzzer. This gave me experience connecting an input, processing, and output.
-
----
-
-For more technical details, see [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
