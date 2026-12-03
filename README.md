@@ -20,7 +20,7 @@ My main contributions were setting up remote access, configuring the USB camera,
 
 What I worked on 
 -Remote access to the Pi and its dashboard.
--Designed and built (alongside Jeridin) the dashboard layout and user interface with HTML, CSS, and JavaScript, organizing the live camera view, controls, status details (such as viewer count and Pi temperature), snapshot gallery, and analysis results into one page. 
+-Designed and built (alongside Jeridin) the dashboard layout and user interface, organizing the live camera view, controls, status details (such as viewer count and Pi temperature), snapshot gallery, and analysis results into one page. 
 -Connected dashboard actions to camera snapshots, the local model service, and the speaker queue.
 
 
