@@ -74,9 +74,8 @@ http://YOUR_PI_IP:8080
 This was a student project that brought together a camera, website, AI model, and speaker.
 
 - The AI analyzes a snapshot when a user requests it. It does not continuously analyze the live video.
-- The AI's waste-sorting suggestions may not always be correct.
-- Some tests used simulated camera frames, model responses, or audio. The complete system still needs to be tested on the Raspberry Pi.
-- The dashboard does not have its own login, so access should be limited to authorized devices.
+- The AI's waste-sorting suggestions weren't always correct, modifications had to be made to get the right suggestions.
+- The dashboard does not have its own login, so access had to be limited to authorized devices with the website IP on the isunet network.
 
 ## Testing
 
